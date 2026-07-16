@@ -1,14 +1,14 @@
 import allure
 import pytest
 
-from data import ORDER_DATA
+from data import BASE_URL, ORDER_DATA
 from pages.home_page import HomePage
 from pages.order_page import OrderPage
 
 
 @allure.suite("Заказ самоката")
 @allure.feature("Позитивный сценарий заказа")
-@allure.link(HomePage.URL, name="Учебный сервис Яндекс.Самокат")
+@allure.link(BASE_URL, name="Учебный сервис Яндекс.Самокат")
 class TestOrder:
     @allure.title("Можно оформить заказ через верхнюю кнопку Заказать")
     @allure.description(

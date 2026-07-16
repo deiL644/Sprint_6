@@ -1,13 +1,13 @@
 import allure
 import pytest
 
-from data import FAQ_DATA
+from data import BASE_URL, FAQ_DATA
 from pages.home_page import HomePage
 
 
 @allure.suite("Главная страница")
 @allure.feature("Вопросы о важном")
-@allure.link(HomePage.URL, name="Учебный сервис Яндекс.Самокат")
+@allure.link(BASE_URL, name="Учебный сервис Яндекс.Самокат")
 class TestFaq:
     @allure.title("Текст ответа FAQ соответствует выбранному вопросу")
     @allure.description("Открываем вопрос в блоке FAQ и проверяем, что отображается ожидаемый текст ответа.")

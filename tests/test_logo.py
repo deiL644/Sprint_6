@@ -1,12 +1,12 @@
 import allure
-from selenium.webdriver.support import expected_conditions as EC
 
+from data import BASE_URL
 from pages.home_page import HomePage
 
 
 @allure.suite("Главная страница")
 @allure.feature("Логотипы")
-@allure.link(HomePage.URL, name="Учебный сервис Яндекс.Самокат")
+@allure.link(BASE_URL, name="Учебный сервис Яндекс.Самокат")
 class TestLogo:
     @allure.title("Клик по логотипу Самоката ведёт на главную страницу Самоката")
     @allure.description("Переходим на страницу заказа, кликаем по логотипу Самоката и проверяем возврат на главную.")
@@ -18,7 +18,7 @@ class TestLogo:
         home_page.click_scooter_logo()
 
         home_page.wait_home_url()
-        assert driver.current_url == HomePage.URL
+        assert home_page.is_home_url_opened()
 
     @allure.title("Клик по логотипу Яндекса открывает главную страницу Яндекса в новом окне")
     @allure.description("Кликаем по логотипу Яндекса и проверяем, что в новой вкладке открывается ya.ru.")
@@ -28,6 +28,6 @@ class TestLogo:
 
         home_page.click_yandex_logo()
         home_page.switch_to_new_window()
-        home_page.wait.until(EC.url_contains("ya.ru"))
+        home_page.wait_yandex_url()
 
-        assert "ya.ru" in driver.current_url
+        assert home_page.is_yandex_url_opened()

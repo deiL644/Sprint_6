@@ -8,11 +8,9 @@ from pages.base_page import BasePage
 
 
 class HomePage(BasePage):
-    URL = BASE_URL
-
     def open_home_page(self):
         with allure.step("Открыть главную страницу"):
-            self.open(self.URL)
+            self.open(BASE_URL)
             self.accept_cookies()
 
     def accept_cookies(self):
@@ -47,7 +45,20 @@ class HomePage(BasePage):
             self.click(HomePageLocators.YANDEX_LOGO)
 
     def wait_home_url(self):
-        self.wait.until(EC.url_to_be(self.URL))
+        with allure.step("Дождаться главной страницы Самоката"):
+            self.wait.until(EC.url_to_be(BASE_URL))
+
+    def is_home_url_opened(self):
+        with allure.step("Проверить, что открыта главная страница Самоката"):
+            return self.driver.current_url == BASE_URL
+
+    def wait_yandex_url(self):
+        with allure.step("Дождаться открытия главной страницы Яндекса"):
+            self.wait.until(EC.url_contains("ya.ru"))
+
+    def is_yandex_url_opened(self):
+        with allure.step("Проверить, что открыта главная страница Яндекса"):
+            return "ya.ru" in self.driver.current_url
 
     def switch_to_new_window(self):
         self.wait.until(EC.number_of_windows_to_be(2))
